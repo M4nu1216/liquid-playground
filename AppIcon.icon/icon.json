@@ -1,0 +1,85 @@
+{
+  "groups": [
+    {
+      "layers": [
+        {
+          "image-name": "rectangle.svg",
+          "name": "rectangle",
+          "glass": true
+        }
+      ],
+      "blur-material": null,
+      "specular": true,
+      "translucency": {
+        "enabled": true,
+        "value": 0.9
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.4
+      }
+    },
+    {
+      "layers": [
+        {
+          "image-name": "circle2.svg",
+          "name": "circle2",
+          "glass": true
+        }
+      ],
+      "blur-material": 0.5,
+      "specular": true,
+      "translucency": {
+        "enabled": true,
+        "value": 0.4
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "image-name": "circle1.svg",
+          "name": "circle1",
+          "glass": true
+        }
+      ],
+      "blur-material": 0.5,
+      "specular": true,
+      "translucency": {
+        "enabled": true,
+        "value": 0.4
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "image-name": "bg.svg",
+          "name": "bg",
+          "glass": false
+        }
+      ],
+      "blur-material": null,
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "iOS"
+    ]
+  }
+}
