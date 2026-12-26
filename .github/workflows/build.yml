@@ -6,7 +6,7 @@ on:
 
 jobs:
   build:
-    runs-on: xcode-27
+    runs-on: xcode-26
     steps:
       - uses: actions/checkout@v6
 
@@ -15,7 +15,7 @@ jobs:
           APP=Payload/LiquidPlayground.app
           mkdir -p "$APP"
           xcrun --sdk iphoneos swiftc -O -parse-as-library \
-            -target arm64-apple-ios27.0 App.swift -o "$APP/LiquidPlayground"
+            -target arm64-apple-ios26.0 App.swift -o "$APP/LiquidPlayground"
 
           cat > "$APP/Info.plist" <<'EOF'
           <?xml version="1.0" encoding="UTF-8"?>
