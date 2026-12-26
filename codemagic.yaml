@@ -1,0 +1,40 @@
+workflows:
+  crea-ipa:
+    name: Crea IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 20
+    environment:
+      xcode: 27.3
+    scripts:
+      - name: Compila l'app
+        script: |
+          set -e
+          APP=Payload/LiquidPlayground.app
+          mkdir -p "$APP"
+          xcrun --sdk iphoneos swiftc -O -parse-as-library \
+            -target arm64-apple-ios27.0 App.swift -o "$APP/LiquidPlayground"
+
+          cat > "$APP/Info.plist" <<'EOF'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>CFBundleExecutable</key><string>LiquidPlayground</string>
+            <key>CFBundleIdentifier</key><string>com.esempio.liquidplayground</string>
+            <key>CFBundleName</key><string>Liquid Playground</string>
+            <key>CFBundlePackageType</key><string>APPL</string>
+            <key>CFBundleShortVersionString</key><string>1.0</string>
+            <key>CFBundleVersion</key><string>1</string>
+            <key>CFBundleSupportedPlatforms</key><array><string>iPhoneOS</string></array>
+            <key>LSRequiresIPhoneOS</key><true/>
+            <key>MinimumOSVersion</key><string>27.0</string>
+            <key>UIDeviceFamily</key><array><integer>1</integer></array>
+            <key>UILaunchScreen</key><dict/>
+            <key>UIApplicationSceneManifest</key><dict>
+              <key>UIApplicationSupportsMultipleScenes</key><false/>
+            </dict>
+          </dict></plist>
+          EOF
+
+          zip -qr LiquidPlayground.ipa Payload
+    artifacts:
+      - LiquidPlayground.ipa
